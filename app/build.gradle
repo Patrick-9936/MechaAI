@@ -1,0 +1,73 @@
+// MechaAI app module — com.projectvoid.botsim ("Mecha AI Free" 2.8.4)
+// Self-contained: all library classes live in app/libs/thirdparty.jar,
+// resources/manifest/assets/jniLibs were recovered from the original APK.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.projectvoid.botsim'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.projectvoid.botsim"
+        minSdk 26
+        targetSdk 35
+        versionCode 62
+        versionName "2.8.4"
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'src/main/AndroidManifest.xml'
+            java.srcDirs = ['src/main/java']
+            res.srcDirs = ['src/main/res']
+            assets.srcDirs = ['src/main/assets']
+            jniLibs.srcDirs = ['src/main/jniLibs']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    packaging {
+        jniLibs {
+            // store .so uncompressed and 16KB-aligned (manifest has extractNativeLibs=false)
+            useLegacyPackaging false
+        }
+        resources {
+            excludes += [
+                    'META-INF/*.kotlin_module',
+                    'META-INF/*.version',
+                    'META-INF/services/**',
+                    'META-INF/androidx*/**',
+                    'kotlin/**',
+                    'DebugProbesKt.bin',
+                    '**/*.kotlin_metadata',
+                    '**/*.kotlin_builtins',
+            ]
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            // Debug signing keeps `./gradlew assembleRelease` working out of the box.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+}

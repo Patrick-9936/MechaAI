@@ -1,0 +1,12 @@
+# build outputs / signing material (never commit keystores or built APKs)
+build/
+!.github/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store

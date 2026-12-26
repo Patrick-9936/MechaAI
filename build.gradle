@@ -1,0 +1,4 @@
+// Top-level build file for MechaAI (Mecha AI Free 2.8.4, com.projectvoid.botsim)
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}

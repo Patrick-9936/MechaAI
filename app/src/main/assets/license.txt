@@ -1,0 +1,29 @@
+﻿Mecha AI Free (DEV build) — third-party components / Сторонние компоненты
+========================================================================
+
+Shizuku API (dev.rikka.shizuku:api, dev.rikka.shizuku:provider)
+  Copyright (c) Rikka Apps
+  License: Apache License 2.0
+  Source: https://github.com/RikkaApps/Shizuku-API
+  Shizuku: https://github.com/RikkaApps/Shizuku
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+      http://www.apache.org/licenses/LICENSE-2.0
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+ONNX Runtime (Microsoft) — MIT License
+  https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+
+ML Kit Text Recognition (Google) — Apache License 2.0
+  https://developers.google.com/ml-kit/terms
+
+Battle model best(3).onnx trained with Ultralytics YOLOv8 — AGPL-3.0
+  https://github.com/ultralytics/ultralytics
+
+NOTE: this license.txt is packaged in the DEV/debug APK only.

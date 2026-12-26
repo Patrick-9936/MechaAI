@@ -1,0 +1,63 @@
+{
+  "apk": "/storage/emulated/0/Download/Telegram/Mecha-AI-Free-26-Universal.apk",
+  "apk_sha256": "6d05be7ccbad09107d9eeda8311483eb029434eddb2a1b996122edc9cf9b80c0",
+  "files": [
+    {
+      "asset": "assets/m1.bin",
+      "encrypted_sha256": "dace72beedf87bd54949701234afd31a8c52d669684a0d6bc20e8bafcc65098a",
+      "encrypted_size": 12650031,
+      "expected_sha256": "bd9e4b81620f452a9e7b049772233fbf24495e2e1e7220fc91b95df9b7f86061",
+      "output": "/data/data/com.termux/files/home/mecha-reverse/work/assets/models/main_yolo.onnx",
+      "sha256": "bd9e4b81620f452a9e7b049772233fbf24495e2e1e7220fc91b95df9b7f86061",
+      "size": 12650027,
+      "verified": true
+    },
+    {
+      "asset": "assets/v0.bin",
+      "encrypted_sha256": "ef261c43f32d2cfc4955d60811604ffa46e7460e128e508c4274deec9cf7ebaf",
+      "encrypted_size": 12620172,
+      "expected_sha256": "8079150e8c04b326d990ef26d4e1ae18b9452c56443623090438af8747731ad7",
+      "output": "/data/data/com.termux/files/home/mecha-reverse/work/assets/models/bush.onnx",
+      "sha256": "8079150e8c04b326d990ef26d4e1ae18b9452c56443623090438af8747731ad7",
+      "size": 12620144,
+      "verified": true
+    },
+    {
+      "asset": "assets/v1.bin",
+      "encrypted_sha256": "036ad580f81414e2736f8b1736654b02a12a3b9801235d9d54d3e91d13d855db",
+      "encrypted_size": 12595863,
+      "expected_sha256": "7f8c44059f89c519ba19b85a1aac13e37f9bc942f5f45f7bca6df0c0c016fe91",
+      "output": "/data/data/com.termux/files/home/mecha-reverse/work/assets/models/hybrid_v1.onnx",
+      "sha256": "7f8c44059f89c519ba19b85a1aac13e37f9bc942f5f45f7bca6df0c0c016fe91",
+      "size": 12595835,
+      "verified": true
+    },
+    {
+      "asset": "assets/v2.bin",
+      "encrypted_sha256": "eed34275e842a7ee1a906aab775492f38afabe80be89e78eb60126b6b002d6bc",
+      "encrypted_size": 3423684,
+      "expected_sha256": "d2ce7d21b7b5192f9d6691c1f4a9c72eb6bca69a71985bfd509fac2a8497f01a",
+      "output": "/data/data/com.termux/files/home/mecha-reverse/work/assets/models/hybrid_v2.onnx",
+      "sha256": "d2ce7d21b7b5192f9d6691c1f4a9c72eb6bca69a71985bfd509fac2a8497f01a",
+      "size": 3423656,
+      "verified": true
+    },
+    {
+      "asset": "assets/data.bin",
+      "encrypted_sha256": "511792ab8b05bd0f06792320b86d089958d2f6b7c135e84d7e372012736c74ef",
+      "encrypted_size": 408576,
+      "expected_sha256": "4903f62ed00fccd8f9f93d25f8627b07ade73c1f3e85b83bd82a8beea8ccc2a5",
+      "output": "/data/data/com.termux/files/home/mecha-reverse/work/assets/models/segment.onnx",
+      "sha256": "4903f62ed00fccd8f9f93d25f8627b07ade73c1f3e85b83bd82a8beea8ccc2a5",
+      "size": 408548,
+      "verified": true
+    }
+  ],
+  "schemes": {
+    "data.bin": "AES-256-GCM, no AAD, IV=12B prefix, tag=16B suffix (zQb key)",
+    "m1.bin": "skip 4-byte header (deadbeef) + repeating 32-byte XOR",
+    "v0.bin": "AES-256-GCM, AAD={0x00}, IV=12B prefix, tag=16B suffix (vX9.a(0))",
+    "v1.bin": "AES-256-GCM, AAD={0x01}, IV=12B prefix, tag=16B suffix (vX9.a(1))",
+    "v2.bin": "AES-256-GCM, AAD={0x02}, IV=12B prefix, tag=16B suffix (vX9.a(2))"
+  }
+}
