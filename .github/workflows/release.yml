@@ -44,7 +44,7 @@ jobs:
           echo "$BT" >> "$GITHUB_PATH"
           echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-35/android.jar" >> "$GITHUB_ENV"
           command -v zip >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zip)
-          ls -la "$ANDROID_JAR" "$BT/aapt2" "$BT/d8"
+          ls -la "$ANDROID_HOME/platforms/android-35/android.jar" "$BT/aapt2" "$BT/d8"
 
       - name: Decode release keystore (if secret present)
         env:
