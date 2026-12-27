@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app_icon_without_background.png is 1024px with ~92% content width; 14dp inset on the
+     108dp adaptive foreground canvas keeps the artwork inside the 66dp safe zone. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/app_icon_without_background"
+    android:inset="14dp"/>

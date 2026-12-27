@@ -4,9 +4,13 @@
 versionCode 62), ready for `javac` (classpath) and `d8` (dexed into the APK together with the app classes).
 
 - **2857 classes, ~1.84 MB**
-- Built by `~/mecha-reverse/tools/build_thirdparty_jar.sh` from the original `apktool/classes.dex`
-  (dex2jar 2.4 -> JVM class files), **not** from the jadx sources (see `../README.md` and
+- **Built by `~/mecha-reverse/tools/build_thirdparty_jar.sh`** from the original `apktool/classes.dex`
+  (dex2jar 2.4 with the patched `NewTransformer` constructor fix in `tools/dex2jar/patch/` ->
+  JVM class files), **not** from the jadx sources (see `../README.md` and
   `~/mecha-reverse/work/scaffold/REPORT.md` for why).
+  The `NewTransformer` patch restores the real `new-instance` types that dex2jar 2.4 otherwise
+  replaces with the R8-shortened `<init>` owner (`java/lang/Object` / superclass) — without it the
+  dex has ~700 wrong `NEW` sites and ~1,458 ART verification errors (2.8.4 launch crash).
 - Excluded (listed in `~/mecha-reverse/tools/thirdparty_excludes.txt`, rebuilt as clean sources in
   `app/src/main/java`): `com.projectvoid.botsim.**` (original app package + `R`, `NativeShield`, …)
   and the first-party engine class `h5` (`defpackage/C0613h5.java`). Everything else from

@@ -134,7 +134,7 @@ public final class InGameFinder {
     public static boolean c(AccessibilityNodeInfo node) {
         if (node != null) {
             String pkg = node.getPackageName() == null ? "" : node.getPackageName().toString();
-            if ("com.supercell.brawlstars".contentEquals(pkg)) {
+            if (GamePackages.isBrawlPackage(pkg)) {
                 return true;
             }
         }

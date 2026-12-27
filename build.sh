@@ -14,14 +14,14 @@
 #   ANDROID_JAR     path to android.jar (default ~/liquid-blackbox-v2/android/android.jar)
 #   APP_JAVA_DIR    app java source dir (default app/src/main/java) — useful for stub tests
 #   JAVA_HEAP       javac heap (default 1024m)
-#   SKIP_SIGN       set to 1 to stop after zipalign (output build/MechaAI-2.8.4-unsigned.apk)
-#   OUT_APK         output apk path (default build/MechaAI-2.8.4-debug.apk)
+#   SKIP_SIGN       set to 1 to stop after zipalign (output build/MechaAI-2.8.5-unsigned.apk)
+#   OUT_APK         output apk path (default build/MechaAI-2.8.5-debug.apk)
 #   KEYSTORE_PATH   custom keystore (default: auto-generated build/debug.keystore)
 #   KEYSTORE_PASS   keystore password (default android)
 #   KEY_ALIAS       key alias (default androiddebugkey)
 #   KEY_PASS        key password (default = KEYSTORE_PASS)
 #
-# Output: build/MechaAI-2.8.4-debug.apk  (or -unsigned.apk with SKIP_SIGN=1)
+# Output: build/MechaAI-2.8.5-debug.apk  (or -unsigned.apk with SKIP_SIGN=1)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -32,7 +32,7 @@ ANDROID_JAR="${ANDROID_JAR:-$HOME/liquid-blackbox-v2/android/android.jar}"
 JAVA_SRC="${APP_JAVA_DIR:-$APP/java}"
 JAVA_HEAP="${JAVA_HEAP:-1024m}"
 INTER="$BUILD/intermediate"
-OUT="${OUT_APK:-$BUILD/MechaAI-2.8.4-debug.apk}"
+OUT="${OUT_APK:-$BUILD/MechaAI-2.8.5-debug.apk}"
 
 die() { echo "build.sh: $*" >&2; exit 1; }
 
@@ -70,7 +70,7 @@ aapt2 link -I "$ANDROID_JAR" \
     -A "$APP/assets" \
     --java "$INTER/gen" \
     --min-sdk-version 26 --target-sdk-version 35 \
-    --version-code 62 --version-name "2.8.4" \
+    --version-code 63 --version-name "2.8.5" \
     -0 onnx -0 tflite -0 binarypb -0 prof -0 profm \
     -o "$INTER/base.apk" \
     "$INTER/res.zip"
@@ -140,8 +140,8 @@ rm -f "$INTER/base.apk" "$INTER/res.zip" "$INTER/app-classes.jar"
 rm -rf "$INTER/classes" "$INTER/dex" "$INTER/gen"
 
 if [ "${SKIP_SIGN:-0}" = "1" ]; then
-    mv "$INTER/aligned.apk" "$BUILD/MechaAI-2.8.4-unsigned.apk"
-    echo "[7/7] skipped signing -> $BUILD/MechaAI-2.8.4-unsigned.apk"
+    mv "$INTER/aligned.apk" "$BUILD/MechaAI-2.8.5-unsigned.apk"
+    echo "[7/7] skipped signing -> $BUILD/MechaAI-2.8.5-unsigned.apk"
     exit 0
 fi
 

@@ -1,9 +1,30 @@
-# MechaAI — Mecha AI Free 2.8.4 reconstructed project
+# MechaAI — Mecha AI Free 2.8.5 reconstructed project
 
-Full Android project for `com.projectvoid.botsim` ("Mecha AI Free", versionCode 62, versionName 2.8.4):
+Full Android project for `com.projectvoid.botsim` ("Mecha AI Free", versionCode 63, versionName 2.8.5):
 Brawl Stars screen-capture AI bot — MediaProjection → ImageReader → ONNX Runtime detectors
 (main YOLO, bush, hybrid v1/v2, arena segmentation) + MLKit OCR → decision engine → input injection
 via Shizuku/ADB or AccessibilityService gestures.
+
+Supported game packages: official Brawl Stars (`com.supercell.brawlstars`) and Null's Brawl
+(`daniillnull.nulls.brawlstars`) — see `GamePackages`.
+
+## Changes in 2.8.5 (bug-fix release)
+
+- **Launch crash fixed.** The 2.8.4 APK crashed on launch because `thirdparty.jar` was built with
+  dex2jar 2.4, whose `NewTransformer` replaces the type of `new-instance X` with the owner of the
+  R8-shortened `<init>` call (usually `java/lang/Object`). That produced 698 wrong `NEW` sites and
+  1,458 ART verification errors (including `K2.b()` executed from
+  `androidx.startup.InitializationProvider` before the UI starts → `VerifyError` on the main
+  thread). Fixed by a bytecode patch of `NewTransformer` (`tools/dex2jar/patch/`), rebuilding
+  `thirdparty.jar`; the rebuilt dex passes ART verification with **0 errors**
+  (`dex2oat64 --compiler-filter=verify` and `speed`). See `docs/CRASH_FIX_2.8.5.md`.
+- **Null's Brawl support** (`daniillnull.nulls.brawlstars`) in `DialogWatcher`, `InGameFinder` and
+  the manifest `<queries>`, via the new `GamePackages` helper; official package behaviour unchanged.
+- **Adaptive launcher icon** (`mipmap-anydpi-v26/ic_launcher.xml`, `#3F51B5` background + inset
+  `app_icon_without_background` foreground); manifest icon/roundIcon point to `@mipmap/ic_launcher`.
+- **Crash log**: `CrashLog` writes uncaught exceptions to `files/last_crash.txt` (and the app's
+  external files dir) before delegating to the default handler.
+- Version bumped to **2.8.5 / versionCode 63**.
 
 Recovered from the original APK:
 - **all first-party sources** deobfuscated into `com.projectvoid.botsim` (130 Java files: 123 clean
@@ -23,18 +44,19 @@ MechaAI/
 ├── settings.gradle, build.gradle, gradle.properties, gradlew, gradlew.bat, gradle/wrapper/
 │     AGP 8.7.3 / Gradle 8.9 wrapper (Android Studio)
 ├── build.sh                        offline Termux builder (aapt2 + javac + d8 + zipalign + apksigner)
-├── build/MechaAI-2.8.4-debug.apk   built + signed APK (160 MB, arm64-v8a/armeabi-v7a/x86/x86_64)
+├── build/MechaAI-2.8.5-debug.apk   built + signed APK (160 MB, arm64-v8a/armeabi-v7a/x86/x86_64)
 ├── app/
 │   ├── build.gradle                namespace/applicationId com.projectvoid.botsim, compileSdk 35,
 │   │                               minSdk 26, targetSdk 35, Java 8, only dep = libs/*.jar
 │   ├── libs/thirdparty.jar         2823 library classes (ONNX Runtime 1.20.0 API, MLKit OCR,
 │   │                               Shizuku, AndroidX, GMS/protobuf/MLKit internals); built from
-│   │                               original classes.dex via dex2jar with R8-obfuscated MLKit Task API
-│   │                               relocated to com.google.android.gms.tasks.*
+│   │                               original classes.dex via patched dex2jar 2.4 (NewTransformer
+│   │                               constructor fix, see tools/dex2jar/patch) with R8-obfuscated MLKit
+│   │                               Task API relocated to com.google.android.gms.tasks.*
 │   └── src/main/
 │       ├── AndroidManifest.xml     original manifest (components/permissions/credits)
 │       ├── java/com/projectvoid/botsim/
-│       │   ├── *.java              123 clean first-party classes (flat package):
+│       │   ├── *.java              125 clean first-party classes (flat package; +GamePackages, +CrashLog):
 │       │   │                       MainActivity, OverlayService, CaptureService,
 │       │   │                       BotAccessibilityService, DialogWatcher, ShizukuInputService,
 │       │   │                       IShizukuInput, YoloDetector, BotEngine, LobbyController,
@@ -47,7 +69,8 @@ MechaAI/
 │       │                           NativeShield, SignatureGuard (vXBridge11 + Rm pins),
 │       │                           AntiDebug, AssetCrypto (vX9/zQb keys + KeyA^KeyB), 
 │       │                           EncryptedAssetLoader, ProtectionManager, ProtectionConfig
-│       ├── res/                    full decoded resources (values/public.xml included)
+│       ├── res/                    full decoded resources (values/public.xml included) + adaptive icon
+│       │                           (mipmap-anydpi-v26/ic_launcher.xml, ic_launcher_background/foreground)
 │       ├── assets/
 │       │   ├── models/main_yolo.onnx   ← decrypted m1.bin   (YOLOv8n 320×320, 4 classes)
 │       │   ├── models/bush.onnx        ← decrypted v0.bin   (320×320, bushes)
@@ -71,6 +94,7 @@ MechaAI/
 │   ├── MODELS_AND_DATASETS.md      model shapes/classes, dataset schema, retraining/export guide
 │   ├── NATIVE_SHIELD.md            libvoidshield.so function-by-function analysis (4 ABIs)
 │   ├── PROTECTION_LAYER.md         original protection layer, keys, how to re-enable
+│   ├── CRASH_FIX_2.8.5.md          2.8.5 launch-crash root cause + fix, Null's Brawl, adaptive icon
 │   ├── DEOBFUSCATION_MAP.md        120 old → clean class mappings
 │   ├── models-report/              per-model ONNX JSON reports + MODELS_REPORT.md
 │   └── reports/                    cluster/scaffold deobfuscation reports
@@ -90,7 +114,7 @@ builds a debug APK; there are **no Maven runtime dependencies** — everything t
 ```sh
 cd ~/mecha-reverse/MechaAI
 ./build.sh
-# -> build/MechaAI-2.8.4-debug.apk  (160 MB, v2+v3 signed, 434 entries)
+# -> build/MechaAI-2.8.5-debug.apk  (160 MB, v2+v3 signed)
 ```
 
 `build.sh` uses `aapt2`, `javac`, `d8`, `zipalign`, `apksigner`, `keytool` and
@@ -127,9 +151,18 @@ See `docs/PROTECTION_LAYER.md` for details and the original call sites.
 ## Third-party jar
 
 `app/libs/thirdparty.jar` (2823 classes, 1.8 MB) is built from the original `apktool/classes.dex`
-with dex2jar 2.4, filtered by `~/mecha-reverse/tools/thirdparty_excludes.txt` (48 classes excluded:
-app package + non-library-reachable first-party classes) and with the R8-obfuscated MLKit Task API
-relocated (`za`→`Task`, `IK`→`TaskImpl`, `k8`/`m8`→`OnFailureListener`/`OnSuccessListener`).
+with **patched** dex2jar 2.4, filtered by `~/mecha-reverse/tools/thirdparty_excludes.txt`
+(48 classes excluded: app package + non-library-reachable first-party classes) and with the
+R8-obfuscated MLKit Task API relocated (`za`→`Task`, `IK`→`TaskImpl`,
+`k8`/`m8`→`OnFailureListener`/`OnSuccessListener`).
+
+> dex2jar 2.4 bug fix: `NewTransformer` used the `<init>` call's owner (R8 shortens trivial
+> constructors to the superclass, often `java/lang/Object`) instead of the `new-instance` type.
+> `~/mecha-reverse/tools/dex2jar/patch/PatchNewTransformer.java` patches the two
+> `Exprs.nInvokeNew` call sites; `build_thirdparty_jar.sh` prepends the patched classes to the
+> dex2jar classpath automatically (`patch/make_patch.sh` regenerates them if missing).
+> Without this patch the jar produces ~700 wrong `NEW` instructions and 1,458 ART verification
+> errors — the 2.8.4 launch crash.
 Library-reachable old classes stay in the jar under default-package names because R8-merged
 library internals (MLKit TaskImpl queue, AndroidX/profileinstaller lambdas, GMS) still reference
 them; clean app code never calls them. Rebuild: `~/mecha-reverse/tools/build_thirdparty_jar.sh`.
@@ -140,4 +173,7 @@ them; clean app code never calls them. Rebuild: `~/mecha-reverse/tools/build_thi
   `libvoidshield.so`, no unguarded protection refs, no default-package imports).
 - `./build.sh` → `javac` 0 errors, `d8` 0 errors (only benign stack-map warnings from dex2jar),
   APK v2+v3 signature verified, all `.so` 16 KiB-aligned.
-- Not run on a device/emulator (no adb/emulator here).
+- ART verification of the final `classes.dex` with the device's own runtime
+  (`/apex/com.android.art/bin/dex2oat64 --compiler-filter=verify` and `speed`) → 0 verification
+  errors, AOT compile OK (the 2.8.4 dex reported 1,458 verification errors).
+- Not installed on a device/emulator from this environment (no root/adb/installer UI).

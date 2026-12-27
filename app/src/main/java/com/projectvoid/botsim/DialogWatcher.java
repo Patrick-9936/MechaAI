@@ -21,7 +21,6 @@ import java.util.Locale;
  */
 public final class DialogWatcher {
     private static final long ACTION_COOLDOWN_MS = 2500;
-    private static final String GAME_PKG = "com.supercell.brawlstars";
     private static final long POLL_MS = 2000;
     private static final String[][] TABLE = {
             {"idle disconnect", "reload"},
@@ -67,7 +66,7 @@ public final class DialogWatcher {
 
     public static void onEvent(AccessibilityService accessibilityService, AccessibilityEvent event) {
         CharSequence packageName;
-        if (event == null || (packageName = event.getPackageName()) == null || !GAME_PKG.contentEquals(packageName)) {
+        if (event == null || (packageName = event.getPackageName()) == null || !GamePackages.isBrawlPackage(packageName)) {
             return;
         }
         int type = event.getEventType();
@@ -91,7 +90,7 @@ public final class DialogWatcher {
                 return;
             }
             CharSequence packageName = root.getPackageName();
-            if (packageName == null || !GAME_PKG.contentEquals(packageName)) {
+            if (packageName == null || !GamePackages.isBrawlPackage(packageName)) {
                 root.recycle();
                 return;
             }

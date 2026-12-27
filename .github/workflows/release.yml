@@ -54,9 +54,9 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then
             printf '%s' "$KEYSTORE_B64" | base64 -d > build/release.jks
             echo "KEYSTORE_PATH=$PWD/build/release.jks" >> "$GITHUB_ENV"
-            echo "OUT_APK=$PWD/build/MechaAI-2.8.4-release.apk" >> "$GITHUB_ENV"
+            echo "OUT_APK=$PWD/build/MechaAI-2.8.5-release.apk" >> "$GITHUB_ENV"
           else
-            echo "OUT_APK=$PWD/build/MechaAI-2.8.4-debug.apk" >> "$GITHUB_ENV"
+            echo "OUT_APK=$PWD/build/MechaAI-2.8.5-debug.apk" >> "$GITHUB_ENV"
           fi
 
       - name: Build APK (aapt2 + javac + d8 + zipalign + apksigner)
@@ -82,7 +82,7 @@ jobs:
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MechaAI-2.8.4-apk
+          name: MechaAI-2.8.5-apk
           path: |
             build/*.apk
             build/SHA256SUMS.txt
@@ -92,19 +92,26 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          name: Mecha AI Free 2.8.4 — reconstructed sources & APK
+          name: Mecha AI Free 2.8.5 — crash fix, Null's Brawl support & APK
           body: |
-            Full reconstructed Android project of **Mecha AI Free 2.8.4** (`com.projectvoid.botsim`, versionCode 62).
+            Full reconstructed Android project of **Mecha AI Free 2.8.5** (`com.projectvoid.botsim`, versionCode 63).
+
+            Changes in 2.8.5:
+            - **Launch crash fixed** — 2.8.4 crashed on launch because dex2jar 2.4 `NewTransformer` replaced the type of `new-instance X` with the owner of the R8-shortened `<init>` call (usually `java/lang/Object`): 698 wrong `NEW` sites, 1,458 ART verification errors, `VerifyError` in `K2.b()` from `InitializationProvider.onCreate()`. Fixed with an ASM patch of `NewTransformer` (`tools/dex2jar_patch/`), jar rebuilt; rebuilt dex passes ART verification with 0 errors (`dex2oat64 --compiler-filter=verify` and `speed`).
+            - **Null's Brawl support** — `daniillnull.nulls.brawlstars` accepted alongside `com.supercell.brawlstars` (`GamePackages` helper, `DialogWatcher`, `InGameFinder`, manifest `<queries>`).
+            - **Adaptive launcher icon** — `mipmap-anydpi-v26/ic_launcher.xml` (`#3F51B5` background + inset `app_icon_without_background` foreground); manifest icon/roundIcon `@mipmap/ic_launcher`.
+            - **Crash log** — uncaught exceptions written to `files/last_crash.txt` (and app external files dir).
+            - Version bumped to **2.8.5 / versionCode 63**.
 
             Contents:
-            - complete deobfuscated first-party sources (`app/src/main/java/com/projectvoid/botsim/`, 123 classes)
+            - complete deobfuscated first-party sources (`app/src/main/java/com/projectvoid/botsim/`, 125 classes incl. `GamePackages`, `CrashLog`)
             - original protection layer sources, gated by `ProtectionConfig.ENABLED` (`.../protection/`, 7 classes)
             - full reconstructed JNI source of `libvoidshield.so` (`jni/voidshield/`)
             - decrypted ONNX models (`app/src/main/assets/models/`: main YOLO, bush, hybrid v1/v2, segmentation)
-            - datasets (`brawlers_info.json` 111 brawlers, `brawl_ball_maps.json` 88 maps), icons, MLKit OCR assets
-            - ONNX Runtime 1.20.0 + MLKit 16.0.1 native libs + `thirdparty.jar`
-            - docs: `REVERSE_ENGINEERING.md`, `MODELS_AND_DATASETS.md`, `NATIVE_SHIELD.md`, `PROTECTION_LAYER.md`, `DEOBFUSCATION_MAP.md`
-            - tools: `decrypt_assets.py`, `inspect_onnx.py`, `protect_assets.py`
+            - datasets (`brawlers_info.json` 111 brawlers, `brawl_ball_maps.json` 88 maps), 112 brawler icons, MLKit OCR assets
+            - ONNX Runtime 1.20.0 + MLKit 16.0.1 native libs + `thirdparty.jar` (rebuilt with patched dex2jar)
+            - docs: `CRASH_FIX_2.8.5.md`, `REVERSE_ENGINEERING.md`, `MODELS_AND_DATASETS.md`, `NATIVE_SHIELD.md`, `PROTECTION_LAYER.md`, `DEOBFUSCATION_MAP.md`
+            - tools: `decrypt_assets.py`, `inspect_onnx.py`, `protect_assets.py`, `dex2jar_patch/`
 
             This APK was built and signed **by GitHub Actions** from this repository's source using `build.sh`
             (aapt2 → javac → d8 → zipalign → apksigner). See `SHA256SUMS.txt`.

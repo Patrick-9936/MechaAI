@@ -532,6 +532,7 @@ public final class MainActivity extends Activity {
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
+        CrashLog.install(this);
         super.onCreate(bundle);
         // Original protection hook: Rm.b(this) + anti-debug (vXBridge11 / Rm / libvoidshield)
         if (ProtectionConfig.ENABLED && !ProtectionManager.checkIntegrity(this)) {

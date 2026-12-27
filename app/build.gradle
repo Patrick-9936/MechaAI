@@ -1,4 +1,4 @@
-// MechaAI app module — com.projectvoid.botsim ("Mecha AI Free" 2.8.4)
+// MechaAI app module — com.projectvoid.botsim ("Mecha AI Free" 2.8.5)
 // Self-contained: all library classes live in app/libs/thirdparty.jar,
 // resources/manifest/assets/jniLibs were recovered from the original APK.
 plugins {
@@ -13,8 +13,8 @@ android {
         applicationId "com.projectvoid.botsim"
         minSdk 26
         targetSdk 35
-        versionCode 62
-        versionName "2.8.4"
+        versionCode 63
+        versionName "2.8.5"
     }
 
     sourceSets {
